@@ -2,8 +2,10 @@ package com.codewithmosh.store.mappers;
 
 import com.codewithmosh.store.dtos.ProductDto;
 import com.codewithmosh.store.entities.Product;
+import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 import javax.swing.*;
 import javax.xml.transform.Source;
@@ -13,5 +15,11 @@ public interface ProductMapper {
 
     @Mapping(source = "category.id" , target = "categoryId")
     ProductDto toDto(Product product);
+
+
+    Product toEntity(ProductDto productDto);
+
+    @Mapping(target = "id",  ignore = true)
+    void updateProduct(ProductDto productDto, @MappingTarget Product product);
 
 }
